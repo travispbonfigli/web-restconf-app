@@ -26,3 +26,19 @@ td.ip-col {
     background-color: #000;
     color: #fff;
 }
+td.up {
+    color: #4CAF50;
+}
+td.down {
+    color: #ff5252;
+}
+.error {
+    text-align: center;
+    color: #ff5252;
+    font-size: 1.1em;
+}
+.footnote {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.85em;
+}

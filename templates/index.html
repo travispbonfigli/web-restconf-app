@@ -1,29 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Router Interfaces</title>
-    <link rel="stylesheet" type="text/css" href="../static/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="refresh" content="15">
+    <title>Router Interfaces</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>CSR1000v Router Interfaces</h1>
+    <h1>Router Interfaces{% if host %} &mdash; {{ host }}{% endif %}</h1>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% else %}
     <table>
         <tr>
             <th>Interface Name</th>
             <th>Description</th>
             <th>IP Address</th>
             <th>Subnet Mask</th>
+            <th>CIDR</th>
             <th>Interface Up</th>
         </tr>
-        {% for interface in interface_info %}
+        {% for interface in interfaces %}
         <tr>
-            <td>{{ interface[0] }}</td>
-            <td>{{ interface[1] }}</td>
-            <td>{{ interface[2] }}</td>
-            <td>{{ interface[3] }}</td>
-            <td {% if not interface[4] %}style="color:red;"{% endif %}>{{ interface[4] }}</td>
+            <td>{{ interface.name }}</td>
+            <td>{{ interface.description }}</td>
+            <td class="ip-col">{{ interface.ip }}</td>
+            <td>{{ interface.netmask }}</td>
+            <td>{% if interface.cidr is not none %}/{{ interface.cidr }}{% endif %}</td>
+            <td class="{{ 'up' if interface.enabled else 'down' }}">{{ interface.enabled }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="6">No interfaces with an IPv4 address were found.</td></tr>
         {% endfor %}
     </table>
+    {% endif %}
+    <p class="footnote">This page refreshes every 15 seconds.</p>
 </body>
 </html>
